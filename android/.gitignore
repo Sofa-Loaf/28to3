@@ -1,0 +1,8 @@
+cabin-cast/local.properties
+cabin-cast/.gradle/
+cabin-cast/build/
+cabin-cast/app/build/
+cabin-cast/app/src/main/assets/viewer/
+cabin-cast/keystore.properties
+cabin-cast/*.jks
+cabin-cast/*.keystore
