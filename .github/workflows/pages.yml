@@ -27,9 +27,10 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Prepare site files
         run: |
-          mkdir -p _site/apps
+          mkdir -p _site/apps _site/cast
           cp index.html demo.html teardown-sample.html sophpdf.html soph-explorer.html about.html privacy.html terms.html 404.html styles.css site.js favicon.svg robots.txt sitemap.xml .nojekyll _site/
           cp -a apps/. _site/apps/
+          cp -a cast/. _site/cast/
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

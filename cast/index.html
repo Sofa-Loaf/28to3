@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cabin Cast — 28to3.me</title>
+  <meta name="description" content="Open this page in the car browser to watch an Android phone that is sharing its screen over the phone hotspot. No account. Picture and sound stay on the local network.">
+  <meta name="theme-color" content="#f6efe4">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://28to3.me/cast/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,620;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,600;0,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="cast.css">
+</head>
+<body class="cast-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="../index.html" aria-label="28to3.me home">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="#1C1915"/>
+          <text x="32" y="41" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="700" fill="#F6EFE4">28</text>
+        </svg>
+        28to3.me
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../index.html">Home</a>
+        <a href="index.html" aria-current="page">Cabin Cast</a>
+        <a href="../privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" id="top">
+      <p class="eyebrow">Cabin Cast · car viewer</p>
+      <h1>Watch the phone on this screen.</h1>
+      <p class="lede">Turn on the phone hotspot, connect this car to it, keep this page open, and tap Start Casting in the Cabin Cast app. No cable, no account. Picture and sound travel over the hotspot.</p>
+      <p id="status" class="cast-status" role="status" aria-live="polite"><span class="dot" aria-hidden="true"></span><span id="status-text">Looking for a phone on this network…</span></p>
+
+      <ol class="cast-steps">
+        <li><span class="n">1</span><div><strong>Phone hotspot on.</strong> Use the phone that will run Cabin Cast.</div></li>
+        <li><span class="n">2</span><div><strong>Connect the car</strong> to that hotspot. Stay parked while you set this up.</div></li>
+        <li><span class="n">3</span><div><strong>Open this page</strong> in the car browser: <code>28to3.me/cast</code></div></li>
+        <li><span class="n">4</span><div><strong>Tap Start Casting</strong> in the phone app and allow the Android screen-capture prompt.</div></li>
+      </ol>
+
+      <div class="cast-panel" id="fallback-panel">
+        <h2>If the phone is not found</h2>
+        <p>Automatic find works when the car and phone share a public address, which is the usual hotspot case. If this browser cannot see the phone, type the short code or the local address from the app.</p>
+        <form class="cast-form" id="code-form">
+          <label for="code">Short code from the app</label>
+          <input id="code" name="code" maxlength="8" autocomplete="off" spellcheck="false" placeholder="AB12">
+          <button class="button button-primary" type="submit">Join with code</button>
+        </form>
+        <form class="cast-form" id="lan-form">
+          <label for="lan">Phone local address</label>
+          <input id="lan" name="lan" autocomplete="off" spellcheck="false" placeholder="192.168.43.1:8787">
+          <button class="button button-ghost" type="submit">Open local viewer</button>
+        </form>
+        <p class="fine-print" style="margin-top:0.8rem;">A secure page cannot load a plain local address inside itself. Opening the local address leaves this site and loads the viewer from the phone, which keeps the stream on the hotspot.</p>
+      </div>
+
+      <ul class="cast-notes">
+        <li>Android asks for permission before the screen can be captured. That prompt is required.</li>
+        <li>Netflix and other DRM apps usually show a black picture. That is the app blocking capture, not a failed connection.</li>
+        <li>Tesla browser features vary by model and software version. If this page cannot play, use the local address from the app.</li>
+        <li>Use Cabin Cast while parked. Do not interact with the phone or the car screen while driving.</li>
+      </ul>
+    </section>
+  </main>
+
+  <div id="stage" class="cast-stage" aria-hidden="true">
+    <canvas id="screen"></canvas>
+    <video id="legacy" playsinline hidden></video>
+    <div class="cast-hud">
+      <span id="hud-status">Connecting…</span>
+      <span>
+        <button type="button" id="mute">Mute</button>
+        <button type="button" id="leave">Leave</button>
+      </span>
+    </div>
+    <div id="tap" class="cast-tap">
+      <div>
+        <strong>Tap for sound</strong>
+        <p>The car browser needs a tap before audio can start.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="protocol.js"></script>
+  <script src="cast.js"></script>
+</body>
+</html>

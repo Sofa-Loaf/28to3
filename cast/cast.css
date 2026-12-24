@@ -1,0 +1,188 @@
+/* Cabin Cast viewer. Uses the 28to3.me paper palette; playback goes fullscreen. */
+
+.cast-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.cast-page .hero {
+  padding-top: 2.4rem;
+}
+
+.cast-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0 0 1rem;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper-2);
+  color: var(--ink-soft);
+  font-weight: 650;
+}
+
+.cast-status .dot {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background: var(--honey);
+}
+
+.cast-status.is-live .dot {
+  background: var(--forest);
+}
+
+.cast-status.is-error .dot {
+  background: var(--copper);
+}
+
+.cast-steps {
+  margin: 0 0 1.4rem;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.cast-steps li {
+  display: grid;
+  grid-template-columns: 2rem 1fr;
+  gap: 0.75rem;
+  align-items: start;
+  padding: 0.85rem 1rem;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.cast-steps .n {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  color: var(--paper-2);
+  font-weight: 700;
+}
+
+.cast-panel {
+  margin: 1.2rem 0;
+  padding: 1.1rem 1.15rem 1.2rem;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.cast-panel h2 {
+  font-size: 1.35rem;
+}
+
+.cast-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 0.8rem;
+}
+
+.cast-form label {
+  display: block;
+  width: 100%;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.cast-form input {
+  flex: 1 1 12rem;
+  min-height: 46px;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+
+.cast-notes {
+  margin: 1.4rem 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.cast-notes li + li {
+  margin-top: 0.35rem;
+}
+
+.cast-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: none;
+  background: #0d0c0b;
+  color: #f6efe4;
+}
+
+.cast-stage.is-on {
+  display: block;
+}
+
+.cast-stage canvas,
+.cast-stage video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #0d0c0b;
+}
+
+.cast-hud {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.8rem 1rem;
+  background: linear-gradient(to bottom, rgba(13, 12, 11, 0.72), transparent);
+  font-size: 0.95rem;
+}
+
+.cast-hud button {
+  border: 1px solid rgba(246, 239, 228, 0.28);
+  background: rgba(13, 12, 11, 0.45);
+  color: #f6efe4;
+  border-radius: 999px;
+  min-height: 40px;
+  padding: 0.35rem 0.85rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+.cast-tap {
+  position: absolute;
+  inset: 0;
+  display: none;
+  place-items: center;
+  background: rgba(13, 12, 11, 0.45);
+  text-align: center;
+  padding: 1.5rem;
+}
+
+.cast-tap.is-on {
+  display: grid;
+}
+
+.cast-tap strong {
+  display: block;
+  font-family: var(--serif);
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  margin-bottom: 0.4rem;
+}
+
+@media (max-width: 720px) {
+  .cast-page .hero-grid {
+    grid-template-columns: 1fr;
+  }
+}

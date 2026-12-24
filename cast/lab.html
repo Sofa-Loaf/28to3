@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cabin Cast lab sender — 28to3.me</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="cast.css">
+</head>
+<body class="cast-page">
+  <main class="wrap" style="padding: 2rem 0 3rem;">
+    <p class="eyebrow">Lab only</p>
+    <h1>Simulated phone sender</h1>
+    <p class="lede">This page stands in for the Android app during browser tests. It encodes a moving picture and a tone, then offers them through the same signaling and WebRTC path the car viewer uses.</p>
+    <p id="lab-status" class="cast-status" role="status"><span class="dot" aria-hidden="true"></span><span id="lab-status-text">Idle</span></p>
+    <p>
+      <button class="button button-primary" id="start" type="button">Start simulated cast</button>
+      <a class="button button-ghost" href="index.html">Open viewer</a>
+    </p>
+    <p class="fine-print">Session code: <code id="code">----</code></p>
+    <canvas id="preview" width="640" height="360" style="width:min(100%,640px);border:1px solid var(--line);border-radius:16px;background:#1c1915;"></canvas>
+  </main>
+  <script src="config.js"></script>
+  <script src="protocol.js"></script>
+  <script src="lab.js"></script>
+</body>
+</html>
